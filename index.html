@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>TicketBolivia - La escena en vivo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#FFB800",
+            "background-light": "#FFFFFF",
+            "background-dark": "#000000",
+          },
+          fontFamily: {
+            display: ["Inter", "sans-serif"],
+          },
+          borderRadius: {
+            DEFAULT: "0px",
+          },
+        },
+      },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hero-text {
+      line-height: 0.85;
+      letter-spacing: -0.05em;
+    }
+    .guide-box {
+      aspect-ratio: 1 / 1;
+    }
+    .curve-ornament {
+      position: absolute;
+      pointer-events: none;
+      width: 150%;
+      height: 150%;
+      border: 1px solid rgba(0,0,0,0.4);
+      border-radius: 100%;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      animation: marquee 30s linear infinite;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-black dark:text-white transition-colors duration-300">
+  <header class="sticky top-0 z-50">
+    <div class="bg-black text-white p-6 md:px-12 flex justify-between items-center border-b border-white/10">
+      <div class="flex items-center gap-4">
+        <a class="text-2xl font-black uppercase tracking-tighter leading-none" href="index.html">
+          Ticket<span class="text-primary">Bolivia</span>
+        </a>
+        <div class="hidden md:block text-[10px] uppercase border-l border-white/30 pl-4 leading-tight">
+          La escena es<br/>el mejor lugar.
+        </div>
+      </div>
+      <nav class="hidden md:flex gap-8 text-sm font-bold uppercase tracking-widest">
+        <a class="hover:text-primary transition-colors" href="date-selection.html">Eventos</a>
+        <a class="hover:text-primary transition-colors" href="date-selection.html">Festivales</a>
+        <a class="hover:text-primary transition-colors" href="support.html">Vender</a>
+        <a class="hover:text-primary transition-colors" href="login.html">Login</a>
+      </nav>
+      <button class="md:hidden" type="button" aria-label="menu">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+    <div class="bg-white dark:bg-black border-b border-black/5 dark:border-white/10 px-6 md:px-12 py-3 overflow-x-auto">
+      <div class="flex items-center gap-8 text-[10px] font-medium uppercase tracking-[0.15em] whitespace-nowrap">
+        <a class="text-primary font-bold border-b border-primary" href="date-selection.html">Todas</a>
+        <a class="hover:text-primary transition-colors text-black dark:text-gray-300" href="date-selection.html">La Paz</a>
+        <a class="hover:text-primary transition-colors text-black dark:text-gray-300" href="date-selection.html">Santa Cruz</a>
+        <a class="hover:text-primary transition-colors text-black dark:text-gray-300" href="date-selection.html">Cochabamba</a>
+        <a class="hover:text-primary transition-colors text-black dark:text-gray-300" href="date-selection.html">Sucre</a>
+        <a class="hover:text-primary transition-colors text-black dark:text-gray-300" href="date-selection.html">Tarija</a>
+        <a class="hover:text-primary transition-colors text-black dark:text-gray-300" href="date-selection.html">Potosí</a>
+        <a class="flex items-center gap-1 ml-auto text-primary cursor-pointer" href="date-selection.html">
+          <span class="material-symbols-outlined text-[14px]">add_circle</span>
+          <span class="text-[9px] font-bold">más ciudades</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="px-6 py-20 md:px-12 md:py-32 bg-background-light dark:bg-background-dark overflow-hidden">
+    <h1 class="hero-text text-[15vw] md:text-[12vw] font-black uppercase mb-12 text-black dark:text-white">
+      La escena<br/>en vivo,<br/>en un solo<br/>lugar.
+    </h1>
+    <div class="flex flex-col md:flex-row justify-end items-start gap-12 mt-12">
+      <div class="max-w-md">
+        <p class="text-xl md:text-2xl font-medium leading-tight mb-8">
+          Bienvenidos a la plataforma definitiva de tickets en Bolivia. Sin complicaciones. Sin esperas. Solo tú y la música que amas.
+        </p>
+        <div class="flex gap-4">
+          <a class="bg-primary text-black px-8 py-4 font-black uppercase text-sm hover:scale-105 transition-transform inline-block" href="date-selection.html">Explorar Cartelera</a>
+          <a class="border-2 border-black dark:border-white px-8 py-4 font-black uppercase text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all inline-block" href="support.html">Ver Más</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-black py-2 px-2 md:px-0">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+      <div class="relative bg-primary text-black p-8 md:p-12 overflow-hidden guide-box flex flex-col justify-start">
+        <div class="curve-ornament -top-1/2 -left-1/4"></div>
+        <div class="relative z-10">
+          <h3 class="text-4xl md:text-6xl font-black leading-none mb-4">01. Encuentra<br/>tu evento.</h3>
+        </div>
+      </div>
+      <div class="relative bg-primary text-black p-8 md:p-12 overflow-hidden guide-box flex flex-col justify-start">
+        <div class="curve-ornament -bottom-1/2 -right-1/4"></div>
+        <div class="relative z-10">
+          <h3 class="text-4xl md:text-6xl font-black leading-none mb-4">02. Selecciona<br/>tus tickets.</h3>
+        </div>
+      </div>
+      <div class="relative bg-primary text-black p-8 md:p-12 overflow-hidden guide-box flex flex-col justify-start">
+        <div class="curve-ornament top-0 -left-1/2"></div>
+        <div class="relative z-10">
+          <h3 class="text-4xl md:text-6xl font-black leading-none mb-4">03. Disfruta<br/>del show.</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-6 py-20 md:px-12 bg-background-light dark:bg-background-dark">
+    <div class="flex justify-between items-end mb-12 border-b-4 border-black dark:border-white pb-6">
+      <h2 class="text-6xl md:text-8xl font-black uppercase">Destacados</h2>
+      <p class="text-xl font-bold uppercase hidden md:block">Próximos días</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="group bg-primary border-2 border-black dark:border-white text-black transition-transform duration-300 hover:-translate-y-2">
+        <div class="aspect-video overflow-hidden border-b-2 border-black dark:border-white">
+          <img alt="Concierto Rock" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSohf1WOid0hrj87EZ_nhKXFSr9O-5u0zxv_uVpePxw8C-T08WsHxeJTxvohruL8Ks1dqOeTSexbx_NUpLYq-2IOgfP4N9Gmw26zNPjAw79Et_E3gaT0wu6s_QI6X2ktQoEzqW0Uk40ngAB6sPOON49bRMylzSEyj9ThrWTAIfPXYFubivuWCjPVobPi_AKn1D6C1Nl8gv_erha-4v0QnMNaeJGaaw29quOlzvVWXf4T0Ysrqgaee2Pc067W03yEDR5BPllmPGZlQ"/>
+        </div>
+        <div class="p-6">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-xs font-bold uppercase bg-black text-white px-2 py-1">20 MAY / 20:00</span>
+            <span class="text-2xl font-black">BOB 150</span>
+          </div>
+          <h4 class="text-4xl font-black uppercase leading-tight mb-4">La Furia de Los Andes</h4>
+          <p class="text-sm font-bold uppercase mb-6">Teatro Al Aire Libre, La Paz</p>
+          <a class="w-full py-4 border-2 border-black font-black uppercase hover:bg-black hover:text-white transition-colors inline-flex justify-center" href="date-selection.html">Comprar Tickets</a>
+        </div>
+      </div>
+
+      <div class="group bg-primary border-2 border-black dark:border-white text-black transition-transform duration-300 hover:-translate-y-2">
+        <div class="aspect-video overflow-hidden border-b-2 border-black dark:border-white">
+          <img alt="Electronic Night" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTkRDciw1v6jJ1wICaWIQvzbKAJFMUq_foEZsTDRgQi9Q42rOm45VQf-HBh-bLAj48BYmHGflFo9iPfszgA8knhm1zOlOiNhq66OdBh4c_uqN0DZXx4OENEYApAjiRkMCVG2G8CIfpX32CaVJo11i1UG-fdBZ_bqN2pclp66wolbpsuHW2xG2gyOHOZj13WC6KiTTPGQVKXPRRvnrM5rCwjob4ga-6j2BSXcZpL9xmQCRvBF8P3MlyCRs30LNw5oBPY6smTV0v0Tw"/>
+        </div>
+        <div class="p-6">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-xs font-bold uppercase bg-black text-white px-2 py-1">24 MAY / 22:00</span>
+            <span class="text-2xl font-black">BOB 200</span>
+          </div>
+          <h4 class="text-4xl font-black uppercase leading-tight mb-4">Solar Bass Festival</h4>
+          <p class="text-sm font-bold uppercase mb-6">Sinfonía del Lago, Santa Cruz</p>
+          <a class="w-full py-4 border-2 border-black font-black uppercase hover:bg-black hover:text-white transition-colors inline-flex justify-center" href="date-selection.html">Comprar Tickets</a>
+        </div>
+      </div>
+
+      <div class="group bg-primary border-2 border-black dark:border-white text-black transition-transform duration-300 hover:-translate-y-2">
+        <div class="aspect-video overflow-hidden border-b-2 border-black dark:border-white">
+          <img alt="Jazz Night" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVM8yXk67V-5kJzt4E0BMDsO1X9zTa2tO4sus9IGFH5Zwl-5wJjkNIVm8iHp9ajpHZD4yNjIIqHPbYSLEPf_V10ESnYB6BW1pK59-ZkX9PU7eQuwpl67WV1BEkwN8QGmLujEqCVtao20qLW_ZxoP6mURbTfU7ZyyVM5GYGDtO3XPCPs2J7QeQVuSyW2AM7ibQm8ByoEu9m1iX5BOb0OnH4E5MYW9aGJZC8Kh7Xl4-99FrlmsUmHsGdF-Lt792T-GrZoLKlnlMpwjs"/>
+        </div>
+        <div class="p-6">
+          <div class="flex justify-between items-start mb-4">
+            <span class="text-xs font-bold uppercase bg-black text-white px-2 py-1">27 MAY / 19:00</span>
+            <span class="text-2xl font-black">BOB 80</span>
+          </div>
+          <h4 class="text-4xl font-black uppercase leading-tight mb-4">Jazz en la Casona</h4>
+          <p class="text-sm font-bold uppercase mb-6">Casona de Santiváñez, CBBA</p>
+          <a class="w-full py-4 border-2 border-black font-black uppercase hover:bg-black hover:text-white transition-colors inline-flex justify-center" href="date-selection.html">Comprar Tickets</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-black py-12 overflow-hidden">
+    <div class="flex whitespace-nowrap animate-marquee">
+      <span class="text-white text-9xl font-black uppercase italic mr-20 opacity-20">ESTO ES VIVIR - TICKETBOLIVIA - ESTO ES VIVIR - TICKETBOLIVIA - ESTO ES VIVIR - TICKETBOLIVIA</span>
+    </div>
+  </section>
+
+  <footer class="bg-white dark:bg-black text-black dark:text-white px-6 py-20 md:px-12 border-t border-black/10 dark:border-white/10">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+      <div class="col-span-2">
+        <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-8 leading-none">
+          No te pierdas<br/><span class="text-primary">nada.</span>
+        </h2>
+        <div class="flex gap-2 max-w-sm">
+          <input class="bg-black/5 dark:bg-white/10 border-0 focus:ring-2 focus:ring-primary w-full p-4 text-black dark:text-white" placeholder="Email" type="email"/>
+          <button class="bg-primary text-black px-6 font-black uppercase" type="button">Unirme</button>
+        </div>
+      </div>
+      <div class="flex flex-col gap-4 text-xs font-bold uppercase tracking-widest">
+        <a class="hover:text-primary transition-colors" href="#">Facebook</a>
+        <a class="hover:text-primary transition-colors" href="#">Instagram</a>
+        <a class="hover:text-primary transition-colors" href="#">Twitter / X</a>
+        <a class="hover:text-primary transition-colors" href="#">TikTok</a>
+      </div>
+      <div class="flex flex-col gap-4 text-xs font-bold uppercase tracking-widest">
+        <a class="hover:text-primary transition-colors" href="#">Términos</a>
+        <a class="hover:text-primary transition-colors" href="#">Privacidad</a>
+        <a class="hover:text-primary transition-colors" href="support.html">Soporte</a>
+        <a class="hover:text-primary transition-colors" href="support.html">Preguntas</a>
+      </div>
+    </div>
+    <div class="mt-20 pt-8 border-t border-black/10 dark:border-white/10 text-[10px] font-bold uppercase opacity-50 flex justify-between">
+      <span>© 2026 TicketBolivia</span>
+      <div class="flex gap-4">
+        <span>Made for the scene.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

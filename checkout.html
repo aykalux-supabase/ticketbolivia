@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Ticket Bolivia | Checkout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#ffbd00",
+            "background-light": "#ffffff",
+            "background-dark": "#000000",
+          },
+          fontFamily: {
+            display: ["Inter", "sans-serif"],
+          },
+          borderRadius: {
+            DEFAULT: "0px",
+          },
+        },
+      },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    .step-active {
+      border-bottom: 4px solid #ffbd00;
+    }
+    input::placeholder {
+      color: #9ca3af;
+    }
+    input[type="checkbox"] {
+      appearance: none;
+      background-color: transparent;
+      margin: 0;
+      width: 24px;
+      height: 24px;
+      border: 2px solid black;
+      display: grid;
+      place-content: center;
+      cursor: pointer;
+      border-radius: 0;
+    }
+    input[type="checkbox"]::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      transform: scale(0);
+      transition: 120ms transform ease-in-out;
+      box-shadow: inset 1em 1em black;
+    }
+    input[type="checkbox"]:checked::before {
+      transform: scale(1);
+    }
+    input[type="checkbox"]:focus {
+      outline: none;
+      box-shadow: none;
+      border-color: black;
+    }
+  </style>
+</head>
+<body class="bg-background-light text-black font-display antialiased">
+  <header class="border-b-2 border-black py-8 px-12 flex justify-between items-center max-w-[1600px] mx-auto">
+    <a class="flex flex-col" href="index.html">
+      <h1 class="text-6xl font-black uppercase tracking-tighter leading-none">
+        TICKET <span class="text-primary">BOLIVIA</span>
+      </h1>
+    </a>
+    <div class="hidden md:flex gap-12 text-xs font-black uppercase tracking-widest text-zinc-400">
+      <div class="step-active pb-1 text-black">01. Datos</div>
+      <div class="pb-1">02. Pago</div>
+      <div class="pb-1">03. Confirmación</div>
+    </div>
+  </header>
+
+  <main class="max-w-[1600px] mx-auto px-12 py-16">
+    <div class="mb-8">
+      <a class="text-xs font-black uppercase underline" href="seat-map.html">← Volver a selección de asientos</a>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-20">
+      <div class="lg:col-span-8 space-y-20">
+        <section>
+          <h2 class="text-6xl font-black uppercase mb-10 tracking-tighter leading-none">01. TUS DATOS</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-10">
+            <div class="flex flex-col">
+              <label class="text-[10px] font-black uppercase mb-3">Nombre Completo</label>
+              <input class="border-2 border-black bg-transparent p-5 focus:ring-0 focus:border-black transition-colors uppercase font-bold text-lg" placeholder="EJ. JUAN PEREZ" type="text"/>
+            </div>
+            <div class="flex flex-col">
+              <label class="text-[10px] font-black uppercase mb-3">Correo Electrónico</label>
+              <input class="border-2 border-black bg-transparent p-5 focus:ring-0 focus:border-black transition-colors uppercase font-bold text-lg" placeholder="JUAN@EMAIL.COM" type="email"/>
+            </div>
+            <div class="flex flex-col">
+              <label class="text-[10px] font-black uppercase mb-3">Documento de Identidad (CI)</label>
+              <input class="border-2 border-black bg-transparent p-5 focus:ring-0 focus:border-black transition-colors uppercase font-bold text-lg" placeholder="1234567 LP" type="text"/>
+            </div>
+            <div class="flex flex-col">
+              <label class="text-[10px] font-black uppercase mb-3">Celular</label>
+              <input class="border-2 border-black bg-transparent p-5 focus:ring-0 focus:border-black transition-colors uppercase font-bold text-lg" placeholder="+591 70000000" type="tel"/>
+            </div>
+          </div>
+
+          <div class="mt-12 space-y-6">
+            <label class="flex items-start gap-4 cursor-pointer group">
+              <input class="flex-shrink-0 mt-0.5" id="accept-terms" type="checkbox"/>
+              <span class="text-[11px] font-black uppercase leading-tight tracking-tight group-hover:underline">
+                ACEPTO LOS TÉRMINOS Y CONDICIONES DE USO Y LA POLÍTICA DE PRIVACIDAD DE TICKETBOLIVIA.
+              </span>
+            </label>
+            <label class="flex items-start gap-4 cursor-pointer group">
+              <input class="flex-shrink-0 mt-0.5" type="checkbox"/>
+              <span class="text-[11px] font-black uppercase leading-tight tracking-tight group-hover:underline">
+                QUIERO RECIBIR NOVEDADES SOBRE LOS MEJORES EVENTOS Y OFERTAS EXCLUSIVAS EN MI EMAIL.
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="text-6xl font-black uppercase mb-10 tracking-tighter leading-none">02. MÉTODO DE PAGO</h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <button class="border-2 border-black p-8 flex flex-col items-center justify-center gap-6 hover:bg-zinc-50 transition-all" type="button">
+              <span class="material-symbols-outlined text-3xl">credit_card</span>
+              <span class="font-black uppercase text-xs tracking-wider">Tarjeta</span>
+            </button>
+            <button class="border-2 border-black p-8 flex flex-col items-center justify-center gap-6 hover:bg-zinc-50 transition-all" type="button">
+              <span class="material-symbols-outlined text-3xl">account_balance</span>
+              <span class="font-black uppercase text-xs tracking-wider text-center">Transferencia</span>
+            </button>
+            <button class="bg-primary border-2 border-black p-8 flex flex-col items-center justify-center gap-6 transition-all" type="button">
+              <span class="material-symbols-outlined text-3xl">qr_code_2</span>
+              <span class="font-black uppercase text-xs tracking-wider">Pago QR</span>
+            </button>
+            <button class="border-2 border-black p-8 flex flex-col items-center justify-center gap-6 hover:bg-zinc-50 transition-all" type="button">
+              <span class="material-symbols-outlined text-3xl">smartphone</span>
+              <span class="font-black uppercase text-xs tracking-wider text-center">Tigo Money</span>
+            </button>
+          </div>
+
+          <div class="mt-10 p-10 border-2 border-black">
+            <p class="text-[13px] font-black mb-8 uppercase">Escanea el código QR generado para completar tu pago:</p>
+            <div class="flex flex-col md:flex-row gap-12 items-start">
+              <div class="w-48 h-48 bg-zinc-400 p-8 border-2 border-black">
+                <img alt="QR Code" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMtQp0kuRgIakCeVLn0or6HANktRHlYGLmM_s_dVP6bGagHfI2fP2Uz5YGAd27NSlgnRmJ8ll0cBn7uuSsfN2FzVn3zlyyiHZtepUH07dcRoNy1-b_9xRXZI3Zhibiq7kmbIBAVsNHwzJZqVAI8HJwxAVJyHDLeUet5N2_jtwWI-BggwXOoBpwR34Ofq_fxNL2QzKAOSnN-RzDoKQQtIpkXkfNQ5QwYAzjU57dathY9FMi0aNofD1DTcPwj5Z9tMsbBbb8ZsZ0GxI"/>
+              </div>
+              <div class="flex-1 space-y-4">
+                <p class="text-[11px] uppercase font-bold text-zinc-400">Instrucciones:</p>
+                <p class="text-xl font-black leading-snug uppercase">
+                  1. ABRE TU APP BANCARIA.<br/>
+                  2. ESCANEA EL CÓDIGO.<br/>
+                  3. CONFIRMA EL MONTO.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="lg:col-span-4">
+        <div class="sticky top-12 bg-primary text-black border-[2px] border-black overflow-hidden">
+          <div class="w-full h-[400px] border-b-2 border-black bg-zinc-300">
+            <img alt="Artist/Group Image" class="w-full h-full object-cover grayscale contrast-125" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjH1JHxNTPNMjk9ZLBEMTt6FiZVC494s8xKkBMpAl6h0qnt0tUE5HtwEYNXNQt3DHdT9X2RRkp_5twDmt1nJotrZvv2gSHfsCj9jYceDldsnAYvfkdcIqz9d45g4Fzojgztb4jvv30e90ySXSvMXiAWmQDO8kibK4kWigNqTYsH2y4cS6A5QJh4g_42B7OLZvs23IjqZ6ZVdSOup9MJNO69w-VaVd1XSY3ULxljxBze3d8sfXSCBym9EclZAvN_2HhN-iYRhlGWOM"/>
+          </div>
+          <div class="p-10 space-y-12">
+            <h3 class="text-6xl font-black uppercase tracking-tighter italic leading-none">RESUMEN</h3>
+            <div class="space-y-2">
+              <div class="flex justify-between items-baseline">
+                <p class="font-black uppercase text-2xl leading-none">VIP EXPERIENCE</p>
+                <p class="font-black text-2xl leading-none">x1</p>
+              </div>
+              <p class="text-xs font-bold uppercase text-black/80">Bad Bunny World Tour</p>
+            </div>
+            <div class="pt-8 border-t-2 border-black space-y-4">
+              <div class="flex justify-between font-black uppercase text-sm">
+                <span>Subtotal</span>
+                <span>450.00 BOB</span>
+              </div>
+              <div class="flex justify-between font-black uppercase text-sm">
+                <span>Comisión de Plataforma</span>
+                <span>5.00 BOB</span>
+              </div>
+              <div class="flex justify-between font-black uppercase text-sm">
+                <span>Seguro Ticket</span>
+                <span>0.00 BOB</span>
+              </div>
+            </div>
+            <div class="pt-4 flex flex-col items-end">
+              <span class="font-black uppercase text-2xl leading-none">TOTAL</span>
+              <span class="font-black text-7xl tracking-tighter leading-none">455.00 BOB</span>
+            </div>
+            <div class="space-y-6">
+              <a class="w-full bg-zinc-300 text-zinc-500 py-8 text-4xl font-black uppercase tracking-tighter transition-colors inline-flex justify-center pointer-events-none" id="finish-btn" href="confirmation.html" aria-disabled="true">
+                FINALIZAR COMPRA
+              </a>
+              <p class="text-[10px] font-bold uppercase leading-tight text-black/90">
+                Al hacer clic en "Finalizar Compra", aceptas los términos, la política de privacidad y las condiciones de uso de TicketBolivia.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mt-12 border-t-2 border-black py-12 px-12 flex flex-col md:flex-row justify-between items-center gap-8 max-w-[1600px] mx-auto">
+    <a class="text-4xl font-black uppercase tracking-tighter" href="index.html">
+      TICKET <span class="text-primary">BOLIVIA</span>
+    </a>
+    <div class="flex gap-10 text-[10px] font-black uppercase tracking-widest">
+      <a class="hover:underline" href="#">Privacidad</a>
+      <a class="hover:underline" href="#">Términos</a>
+      <a class="hover:underline" href="support.html">Soporte</a>
+      <a class="hover:underline" href="index.html">Bolivia 2026</a>
+    </div>
+  </footer>
+
+  <script>
+    const acceptTerms = document.getElementById('accept-terms');
+    const finishBtn = document.getElementById('finish-btn');
+
+    acceptTerms.addEventListener('change', () => {
+      if (acceptTerms.checked) {
+        finishBtn.classList.remove('bg-zinc-300', 'text-zinc-500', 'pointer-events-none');
+        finishBtn.classList.add('bg-black', 'text-white', 'hover:bg-zinc-800');
+        finishBtn.setAttribute('aria-disabled', 'false');
+      } else {
+        finishBtn.classList.add('bg-zinc-300', 'text-zinc-500', 'pointer-events-none');
+        finishBtn.classList.remove('bg-black', 'text-white', 'hover:bg-zinc-800');
+        finishBtn.setAttribute('aria-disabled', 'true');
+      }
+    });
+  </script>
+</body>
+</html>

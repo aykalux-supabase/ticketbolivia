@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Mapa de Asientos Interactivos | TicketBolivia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#f59e0b",
+            "background-light": "#ffffff",
+            "background-dark": "#000000",
+          },
+          fontFamily: {
+            display: ["Inter", "sans-serif"],
+          },
+          borderRadius: {
+            DEFAULT: "0px",
+          },
+        },
+      },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    .brutalist-border {
+      border: 2px solid black;
+    }
+    .step-active {
+      border-bottom: 4px solid #f59e0b;
+    }
+    .seat {
+      width: 24px;
+      height: 24px;
+      border: 2px solid black;
+      cursor: pointer;
+      transition: all 0.1s ease;
+      flex: 0 0 auto;
+    }
+    .seat-available {
+      background-color: white;
+    }
+    .seat-sold {
+      background-color: #4b5563;
+      cursor: not-allowed;
+      border-color: #4b5563;
+    }
+    .seat-selected {
+      background-color: #f59e0b;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background-light text-black font-display antialiased">
+  <header class="border-b-2 border-black py-8 px-12 flex justify-between items-center max-w-[1600px] mx-auto">
+    <a class="flex flex-col" href="index.html">
+      <h1 class="text-6xl font-black uppercase tracking-tighter leading-none">
+        TICKET <span class="text-primary">BOLIVIA</span>
+      </h1>
+    </a>
+    <div class="hidden md:flex gap-12 text-xs font-black uppercase tracking-widest text-zinc-400">
+      <div class="step-active pb-1 text-black">01. Selección</div>
+      <div class="pb-1 text-zinc-300">02. Datos</div>
+      <div class="pb-1 text-zinc-300">03. Pago</div>
+    </div>
+  </header>
+
+  <main class="max-w-[1600px] mx-auto px-12 py-16">
+    <h2 class="text-8xl md:text-[120px] font-black uppercase mb-16 tracking-tighter leading-[0.85] border-b-8 border-black pb-8">
+      MAPA DE<br/>ASIENTOS
+    </h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-8">
+        <div class="brutalist-border bg-white p-12">
+          <div class="w-full h-16 brutalist-border bg-black text-white flex items-center justify-center font-black uppercase tracking-[0.5em] text-lg mb-20">
+            ESCENARIO
+          </div>
+
+          <div class="overflow-x-auto pb-8">
+            <div class="flex flex-col gap-6 min-w-[700px] items-center" id="seat-grid"></div>
+          </div>
+
+          <div class="mt-16 pt-8 border-t-2 border-black flex gap-12 justify-center">
+            <div class="flex items-center gap-3">
+              <div class="seat seat-available scale-90"></div>
+              <span class="text-xs font-black uppercase tracking-widest">Disponible</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="seat seat-selected scale-90"></div>
+              <span class="text-xs font-black uppercase tracking-widest">Seleccionado</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="seat seat-sold scale-90"></div>
+              <span class="text-xs font-black uppercase tracking-widest">Vendido</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 space-y-8">
+        <div class="bg-white brutalist-border p-10 shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
+          <h3 class="text-5xl font-black uppercase tracking-tighter leading-none mb-8">TU SELECCIÓN</h3>
+          <div class="space-y-4 mb-12" id="selection-list"></div>
+          <div class="pt-4">
+            <div class="flex justify-between items-center text-5xl font-black uppercase tracking-tighter">
+              <span>TOTAL</span>
+              <span id="selection-total">0 BOB</span>
+            </div>
+            <p class="text-[10px] font-black uppercase mt-2 mb-8">* INCLUYE COMISIÓN DE SERVICIO</p>
+            <a class="w-full bg-zinc-200 text-zinc-400 py-8 text-3xl font-black uppercase tracking-tighter transition-colors brutalist-border inline-flex justify-center pointer-events-none" id="continue-to-checkout" href="checkout.html" aria-disabled="true">
+              CONTINUAR A DATOS
+            </a>
+          </div>
+        </div>
+        <div class="p-6 brutalist-border bg-primary">
+          <p class="text-xs font-black uppercase leading-tight">
+            Máximo 6 entradas por persona. Tienes 10:00 minutos para completar tu compra antes de que los asientos vuelvan a estar disponibles.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mt-24 border-t-2 border-black py-12 px-12 flex flex-col md:flex-row justify-between items-center gap-8 max-w-[1600px] mx-auto">
+    <a class="text-4xl font-black uppercase tracking-tighter" href="index.html">
+      TICKET <span class="text-primary">BOLIVIA</span>
+    </a>
+    <div class="flex gap-10 text-[10px] font-black uppercase tracking-widest">
+      <a class="hover:underline" href="#">Privacidad</a>
+      <a class="hover:underline" href="#">Términos</a>
+      <a class="hover:underline" href="support.html">Soporte</a>
+      <a class="hover:underline" href="index.html">Bolivia 2026</a>
+    </div>
+  </footer>
+
+  <script>
+    const pricePerSeat = 450;
+    const maxSelected = 6;
+    const rows = [12, 11, 10, 9, 8, 7];
+    const seatsPerRow = 20;
+    const aisleAfter = [7, 14];
+    const soldSeats = new Set(['12-1', '12-2', '12-3', '9-11', '8-18']);
+    const selectedSeats = new Set(['12-4']);
+
+    const seatGrid = document.getElementById('seat-grid');
+    const selectionList = document.getElementById('selection-list');
+    const selectionTotal = document.getElementById('selection-total');
+    const continueToCheckout = document.getElementById('continue-to-checkout');
+
+    function seatKey(row, number) {
+      return `${row}-${number}`;
+    }
+
+    function renderGrid() {
+      seatGrid.innerHTML = '';
+      rows.forEach((row) => {
+        const rowWrap = document.createElement('div');
+        rowWrap.className = 'flex gap-6 items-center';
+
+        const rowLabel = document.createElement('span');
+        rowLabel.className = 'w-16 text-right font-black text-xs';
+        rowLabel.textContent = `FILA ${row}`;
+        rowWrap.appendChild(rowLabel);
+
+        const seatWrap = document.createElement('div');
+        seatWrap.className = 'flex gap-2';
+
+        for (let number = 1; number <= seatsPerRow; number += 1) {
+          const key = seatKey(row, number);
+          const seat = document.createElement('button');
+          seat.type = 'button';
+          seat.className = 'seat';
+          seat.dataset.seat = key;
+          seat.title = `Fila ${row}, Asiento ${number}`;
+
+          if (soldSeats.has(key)) {
+            seat.classList.add('seat-sold');
+            seat.disabled = true;
+          } else if (selectedSeats.has(key)) {
+            seat.classList.add('seat-selected');
+          } else {
+            seat.classList.add('seat-available');
+          }
+
+          seat.addEventListener('click', () => toggleSeat(key));
+          seatWrap.appendChild(seat);
+
+          if (aisleAfter.includes(number)) {
+            const aisle = document.createElement('div');
+            aisle.className = 'w-8';
+            seatWrap.appendChild(aisle);
+          }
+        }
+
+        rowWrap.appendChild(seatWrap);
+        seatGrid.appendChild(rowWrap);
+      });
+    }
+
+    function toggleSeat(key) {
+      if (soldSeats.has(key)) {
+        return;
+      }
+      if (selectedSeats.has(key)) {
+        selectedSeats.delete(key);
+      } else if (selectedSeats.size < maxSelected) {
+        selectedSeats.add(key);
+      }
+      renderGrid();
+      renderSummary();
+    }
+
+    function renderSummary() {
+      selectionList.innerHTML = '';
+      const sortedSeats = Array.from(selectedSeats).sort((a, b) => {
+        const [rowA, seatA] = a.split('-').map(Number);
+        const [rowB, seatB] = b.split('-').map(Number);
+        if (rowA !== rowB) {
+          return rowB - rowA;
+        }
+        return seatA - seatB;
+      });
+
+      if (sortedSeats.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'text-xs font-black uppercase opacity-60';
+        empty.textContent = 'No hay asientos seleccionados.';
+        selectionList.appendChild(empty);
+      } else {
+        sortedSeats.forEach((item) => {
+          const [row, seat] = item.split('-').map(Number);
+          const card = document.createElement('div');
+          card.className = 'flex justify-between items-center py-4 border-b-2 border-black';
+          card.innerHTML = `
+            <div>
+              <p class="text-[10px] font-black uppercase text-zinc-400 mb-1">VIP EXPERIENCE</p>
+              <p class="text-2xl font-black uppercase">FILA ${row}, ASIENTO ${seat}</p>
+            </div>
+            <p class="text-2xl font-black">${pricePerSeat} BOB</p>
+          `;
+          selectionList.appendChild(card);
+        });
+      }
+
+      const total = sortedSeats.length * pricePerSeat;
+      selectionTotal.textContent = `${total} BOB`;
+
+      if (sortedSeats.length > 0) {
+        continueToCheckout.classList.remove('bg-zinc-200', 'text-zinc-400', 'pointer-events-none');
+        continueToCheckout.classList.add('bg-black', 'text-white', 'hover:bg-zinc-800');
+        continueToCheckout.setAttribute('aria-disabled', 'false');
+      } else {
+        continueToCheckout.classList.add('bg-zinc-200', 'text-zinc-400', 'pointer-events-none');
+        continueToCheckout.classList.remove('bg-black', 'text-white', 'hover:bg-zinc-800');
+        continueToCheckout.setAttribute('aria-disabled', 'true');
+      }
+    }
+
+    renderGrid();
+    renderSummary();
+  </script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Selección de Zona | TicketBolivia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#f59e0b",
+            "brand-yellow": "#FFB800",
+            "background-light": "#ffffff",
+            "background-dark": "#000000",
+          },
+          fontFamily: {
+            display: ["Inter", "sans-serif"],
+          },
+          borderRadius: {
+            DEFAULT: "0px",
+          },
+        },
+      },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    .brutalist-border {
+      border: 2px solid black;
+    }
+    .step-active {
+      border-bottom: 4px solid #f59e0b;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background-light text-black font-display antialiased">
+  <header class="border-b-2 border-black py-8 px-12 flex justify-between items-center max-w-[1600px] mx-auto">
+    <a class="flex flex-col" href="index.html">
+      <h1 class="text-6xl font-black uppercase tracking-tighter leading-none flex gap-2">
+        <span>TICKET</span>
+        <span class="text-brand-yellow">BOLIVIA</span>
+      </h1>
+    </a>
+    <div class="hidden md:flex gap-12 text-xs font-black uppercase tracking-widest text-zinc-400">
+      <div class="step-active pb-1 text-black">01. Selección</div>
+      <div class="pb-1">02. Datos</div>
+      <div class="pb-1">03. Pago</div>
+    </div>
+  </header>
+
+  <main class="max-w-[1600px] mx-auto px-12 py-16">
+    <h2 class="text-8xl md:text-[120px] font-black uppercase mb-16 tracking-tighter leading-[0.85] border-b-8 border-black pb-8">
+      SELECCIONA<br/>TU ZONA
+    </h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-7">
+        <div class="brutalist-border bg-zinc-100 p-8 flex items-center justify-center min-h-[600px]">
+          <div class="w-full aspect-square brutalist-border bg-white relative overflow-hidden flex flex-col items-center justify-center">
+            <img alt="Theater Floor Plan" class="w-4/5 h-4/5 object-contain grayscale opacity-30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMtQp0kuRgIakCeVLn0or6HANktRHlYGLmM_s_dVP6bGagHfI2fP2Uz5YGAd27NSlgnRmJ8ll0cBn7uuSsfN2FzVn3zlyyiHZtepUH07dcRoNy1-b_9xRXZI3Zhibiq7kmbIBAVsNHwzJZqVAI8HJwxAVJyHDLeUet5N2_jtwWI-BggwXOoBpwR34Ofq_fxNL2QzKAOSnN-RzDoKQQtIpkXkfNQ5QwYAzjU57dathY9FMi0aNofD1DTcPwj5Z9tMsbBbb8ZsZ0GxI"/>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="text-4xl font-black uppercase tracking-widest opacity-20 rotate-[-45deg]">MAPA DEL RECINTO</span>
+            </div>
+            <div class="absolute bottom-6 left-6 flex gap-4">
+              <div class="flex items-center gap-2">
+                <div class="w-4 h-4 bg-primary brutalist-border"></div>
+                <span class="text-[10px] font-black uppercase">DISPONIBLE</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="w-4 h-4 bg-zinc-400 brutalist-border"></div>
+                <span class="text-[10px] font-black uppercase">AGOTADO</span>
+              </div>
+            </div>
+            <a class="absolute top-6 right-6 bg-black text-white px-4 py-2 text-xs uppercase font-black" href="seat-map.html">Ver asientos</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 space-y-8">
+        <article class="zone-card bg-white brutalist-border p-10 flex flex-col justify-between hover:translate-x-2 hover:-translate-y-2 transition-transform cursor-pointer" data-price="150" data-zone="GENERAL ADMISSION">
+          <div>
+            <div class="flex justify-between items-start mb-8">
+              <h3 class="text-5xl font-black uppercase tracking-tighter leading-none">GENERAL<br/>ADMISSION</h3>
+              <div class="bg-black text-white px-4 py-2 text-xl font-black">150 BOB</div>
+            </div>
+            <ul class="space-y-2 mb-12">
+              <li class="text-sm font-black uppercase flex items-center gap-2">
+                <span class="material-icons text-base">check</span> ACCESO A PISTA GENERAL
+              </li>
+              <li class="text-sm font-black uppercase flex items-center gap-2">
+                <span class="material-icons text-base">check</span> BAÑOS EXCLUSIVOS
+              </li>
+              <li class="text-sm font-black uppercase flex items-center gap-2">
+                <span class="material-icons text-base">check</span> ÁREA DE COMIDAS
+              </li>
+            </ul>
+          </div>
+          <button class="zone-add-btn w-full bg-black text-white py-6 text-2xl font-black uppercase tracking-tighter hover:bg-zinc-800 transition-colors" type="button">
+            AGREGAR
+          </button>
+        </article>
+
+        <article class="zone-card bg-primary brutalist-border p-10 flex flex-col justify-between shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:-translate-y-1 transition-transform cursor-pointer" data-price="450" data-zone="VIP EXPERIENCE">
+          <div>
+            <div class="flex justify-between items-start mb-8">
+              <h3 class="text-5xl font-black uppercase tracking-tighter leading-none">VIP<br/>EXPERIENCE</h3>
+              <div class="bg-black text-white px-4 py-2 text-xl font-black">450 BOB</div>
+            </div>
+            <div class="mb-4 inline-block bg-white text-black px-2 py-1 text-[10px] font-black uppercase tracking-widest">RECOMENDADO</div>
+            <ul class="space-y-2 mb-12">
+              <li class="text-sm font-black uppercase flex items-center gap-2">
+                <span class="material-icons text-base">star</span> ACCESO PREFERENCIAL
+              </li>
+              <li class="text-sm font-black uppercase flex items-center gap-2">
+                <span class="material-icons text-base">star</span> OPEN BAR (LIMITADO)
+              </li>
+              <li class="text-sm font-black uppercase flex items-center gap-2">
+                <span class="material-icons text-base">star</span> MERCHANDISE EXCLUSIVA
+              </li>
+              <li class="text-sm font-black uppercase flex items-center gap-2">
+                <span class="material-icons text-base">star</span> VISTA FRONTAL AL ESCENARIO
+              </li>
+            </ul>
+          </div>
+          <button class="zone-add-btn w-full bg-black text-white py-6 text-2xl font-black uppercase tracking-tighter hover:bg-zinc-800 transition-colors" type="button">
+            AGREGAR
+          </button>
+        </article>
+
+        <div class="pt-8">
+          <div class="flex justify-between items-center text-4xl font-black uppercase tracking-tighter">
+            <span>TOTAL</span>
+            <span id="total-amount">0.00 BOB</span>
+          </div>
+          <p class="text-xs font-black uppercase mt-3" id="selected-zone-label">SIN ZONA SELECCIONADA</p>
+          <a class="w-full mt-6 bg-zinc-200 text-zinc-400 border-2 border-zinc-200 py-8 text-3xl font-black uppercase tracking-tighter cursor-not-allowed inline-flex justify-center pointer-events-none" id="continue-btn" href="checkout.html" aria-disabled="true">
+            CONTINUAR A DATOS
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mt-24 border-t-2 border-black py-12 px-12 flex flex-col md:flex-row justify-between items-center gap-8 max-w-[1600px] mx-auto">
+    <a class="text-4xl font-black uppercase tracking-tighter flex gap-2" href="index.html">
+      <span>TICKET</span>
+      <span class="text-brand-yellow">BOLIVIA</span>
+    </a>
+    <div class="flex gap-10 text-[10px] font-black uppercase tracking-widest">
+      <a class="hover:underline" href="#">Privacidad</a>
+      <a class="hover:underline" href="#">Términos</a>
+      <a class="hover:underline" href="support.html">Soporte</a>
+      <a class="hover:underline" href="index.html">Bolivia 2026</a>
+    </div>
+  </footer>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll('.zone-card'));
+    const totalAmount = document.getElementById('total-amount');
+    const selectedZoneLabel = document.getElementById('selected-zone-label');
+    const continueBtn = document.getElementById('continue-btn');
+
+    function setSelection(card) {
+      cards.forEach((c) => {
+        c.style.outline = 'none';
+        c.style.outlineOffset = '0';
+        const btn = c.querySelector('.zone-add-btn');
+        if (btn) {
+          btn.textContent = 'AGREGAR';
+        }
+      });
+
+      card.style.outline = '4px solid black';
+      card.style.outlineOffset = '4px';
+      const selectedButton = card.querySelector('.zone-add-btn');
+      if (selectedButton) {
+        selectedButton.textContent = 'SELECCIONADO';
+      }
+
+      const zone = card.dataset.zone;
+      const price = Number(card.dataset.price || '0');
+      totalAmount.textContent = `${price.toFixed(2)} BOB`;
+      selectedZoneLabel.textContent = zone;
+      continueBtn.classList.remove('bg-zinc-200', 'text-zinc-400', 'border-zinc-200', 'cursor-not-allowed', 'pointer-events-none');
+      continueBtn.classList.add('bg-black', 'text-white', 'border-black', 'hover:bg-zinc-800');
+      continueBtn.setAttribute('aria-disabled', 'false');
+    }
+
+    cards.forEach((card) => {
+      card.addEventListener('click', () => setSelection(card));
+      const btn = card.querySelector('.zone-add-btn');
+      if (btn) {
+        btn.addEventListener('click', (event) => {
+          event.stopPropagation();
+          setSelection(card);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

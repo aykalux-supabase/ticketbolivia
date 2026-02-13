@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Soporte & Ayuda | TICKET BOLIVIA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#f59e0b",
+            "brand-yellow": "#FFB800",
+            "background-light": "#ffffff",
+            "background-dark": "#000000",
+          },
+          fontFamily: {
+            display: ["Inter", "sans-serif"],
+          },
+          borderRadius: {
+            DEFAULT: "0px",
+          },
+        },
+      },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    @layer base {
+      body {
+        @apply bg-background-light dark:bg-background-dark text-black dark:text-white font-display antialiased;
+      }
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+    }
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="border-b-4 border-black dark:border-white py-8 px-8 flex justify-between items-start md:items-end bg-white dark:bg-black sticky top-0 z-50">
+    <div>
+      <h1 class="text-4xl md:text-5xl font-extrabold uppercase tracking-tight leading-none flex items-center">
+        <span class="text-black dark:text-white">TICKET</span>
+        <span class="text-brand-yellow ml-2">BOLIVIA</span>
+      </h1>
+    </div>
+    <div class="hidden md:flex gap-8 text-[10px] font-black uppercase tracking-[0.2em]">
+      <a class="hover:bg-primary px-2 transition-colors" href="index.html">Volver al Inicio</a>
+      <a class="hover:bg-primary px-2 transition-colors" href="confirmation.html">Mis Tickets</a>
+    </div>
+  </header>
+
+  <main class="max-w-[1400px] mx-auto px-8 py-16">
+    <div class="flex flex-col md:flex-row justify-between items-start gap-12 mb-24 border-b-2 border-black dark:border-white pb-16">
+      <div class="max-w-3xl">
+        <h2 class="text-[120px] md:text-[200px] font-black uppercase leading-[0.8] tracking-tighter mb-8">
+          AYUDA<span class="inline-block w-8 h-8 md:w-12 md:h-12 bg-primary rounded-full ml-4 align-baseline"></span>
+        </h2>
+        <p class="text-2xl font-black uppercase max-w-xl leading-tight">
+          ¿Tienes problemas con tu compra o dudas sobre el evento? Estamos aquí para resolverlo.
+        </p>
+      </div>
+      <div class="w-full md:w-auto self-end">
+        <a class="flex items-center justify-between gap-12 bg-black dark:bg-primary text-white dark:text-black p-8 group hover:bg-primary hover:text-black transition-all min-w-[320px]" href="https://wa.me/59100000000">
+          <span class="text-3xl font-black uppercase tracking-tighter leading-none">Soporte<br/>WhatsApp</span>
+          <span class="material-symbols-outlined text-5xl">chat</span>
+        </a>
+        <p class="text-[10px] font-black uppercase mt-4 text-right">Tiempo de respuesta: &lt; 15 MIN</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-20">
+      <section class="lg:col-span-7">
+        <h3 class="text-4xl font-black uppercase mb-12 tracking-tighter inline-block border-b-8 border-primary leading-[0.8]">Preguntas Frecuentes</h3>
+        <div class="space-y-0 border-t border-black dark:border-white">
+          <details class="group">
+            <summary class="flex justify-between items-center py-8 cursor-pointer border-b border-black dark:border-white">
+              <span class="text-xl md:text-2xl font-black uppercase">¿Cómo recibo mi ticket digital?</span>
+              <span class="material-symbols-outlined group-open:rotate-45 transition-transform text-3xl">add</span>
+            </summary>
+            <div class="py-8 text-lg font-medium opacity-80 uppercase leading-relaxed max-w-2xl">
+              Una vez confirmado el pago, recibirás un correo electrónico con tu ticket y también podrás verlo en la sección "Mis Entradas".
+            </div>
+          </details>
+          <details class="group">
+            <summary class="flex justify-between items-center py-8 cursor-pointer border-b border-black dark:border-white">
+              <span class="text-xl md:text-2xl font-black uppercase">¿Qué métodos de pago aceptan?</span>
+              <span class="material-symbols-outlined group-open:rotate-45 transition-transform text-3xl">add</span>
+            </summary>
+            <div class="py-8 text-lg font-medium opacity-80 uppercase leading-relaxed max-w-2xl">
+              Aceptamos tarjetas de crédito/débito, transferencia bancaria, QR y Tigo Money.
+            </div>
+          </details>
+          <details class="group">
+            <summary class="flex justify-between items-center py-8 cursor-pointer border-b border-black dark:border-white">
+              <span class="text-xl md:text-2xl font-black uppercase">Problemas con el código QR</span>
+              <span class="material-symbols-outlined group-open:rotate-45 transition-transform text-3xl">add</span>
+            </summary>
+            <div class="py-8 text-lg font-medium opacity-80 uppercase leading-relaxed max-w-2xl">
+              Si el QR expira, recarga la página para generar uno nuevo. Si ya pagaste, tu ticket se emitirá automáticamente.
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="lg:col-span-5">
+        <div class="bg-zinc-100 dark:bg-zinc-900 p-8 border border-black dark:border-white">
+          <h3 class="text-4xl font-black uppercase mb-8 tracking-tighter">Abrir Ticket</h3>
+          <p class="text-[10px] font-bold uppercase mb-8 opacity-70">Si no encuentras lo que buscas, envíanos un mensaje directo.</p>
+          <form class="space-y-6" onsubmit="event.preventDefault(); alert('Solicitud enviada correctamente');">
+            <div class="flex flex-col">
+              <label class="text-[10px] font-black uppercase mb-2">Asunto del Problema</label>
+              <input class="bg-transparent border border-black dark:border-white p-4 focus:ring-0 focus:border-primary font-bold uppercase transition-colors" placeholder="EJ. ERROR EN EL PAGO" type="text" required/>
+            </div>
+            <div class="flex flex-col">
+              <label class="text-[10px] font-black uppercase mb-2">Tu Correo Electrónico</label>
+              <input class="bg-transparent border border-black dark:border-white p-4 focus:ring-0 focus:border-primary font-bold uppercase transition-colors" placeholder="CORREO@EJEMPLO.COM" type="email" required/>
+            </div>
+            <div class="flex flex-col">
+              <label class="text-[10px] font-black uppercase mb-2">Mensaje / Detalle</label>
+              <textarea class="bg-transparent border border-black dark:border-white p-4 focus:ring-0 focus:border-primary font-bold uppercase transition-colors resize-none" placeholder="DESCRIBE TU SITUACIÓN AQUÍ..." rows="5" required></textarea>
+            </div>
+            <button class="w-full bg-black dark:bg-white text-white dark:text-black py-6 text-xl font-black uppercase tracking-widest hover:bg-primary hover:text-black transition-all" type="submit">
+              Enviar Solicitud
+            </button>
+          </form>
+        </div>
+        <div class="mt-8 border-t border-black dark:border-white pt-8">
+          <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined text-3xl">schedule</span>
+            <div>
+              <p class="text-[10px] font-black uppercase leading-none mb-1">Atención al Cliente</p>
+              <p class="font-black italic uppercase">Lun - Dom / 08:00 - 23:00</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="mt-24 border-t border-zinc-200 py-12 px-8 bg-white dark:bg-black">
+    <div class="max-w-[1400px] mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+      <a class="text-2xl font-extrabold uppercase tracking-tight flex items-center" href="index.html">
+        <span class="text-black dark:text-white">TICKET</span>
+        <span class="text-brand-yellow ml-2">BOLIVIA</span>
+      </a>
+      <div class="flex flex-wrap justify-center md:justify-end gap-x-12 gap-y-4 text-[11px] font-extrabold uppercase tracking-widest text-black dark:text-white">
+        <a class="hover:opacity-70 transition-opacity" href="#">PRIVACIDAD</a>
+        <a class="hover:opacity-70 transition-opacity" href="#">TÉRMINOS</a>
+        <a class="hover:opacity-70 transition-opacity" href="support.html">SOPORTE</a>
+        <a class="hover:opacity-70 transition-opacity" href="index.html">BOLIVIA 2026</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

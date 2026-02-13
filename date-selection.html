@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Selección de Fecha - TicketBolivia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#FFB800",
+            "background-light": "#FFFFFF",
+            "background-dark": "#111111",
+            "brutalist-black": "#000000",
+          },
+          fontFamily: {
+            display: ["Space Grotesk", "sans-serif"],
+            "serif-elegant": ["Georgia", "serif"],
+          },
+          borderWidth: {
+            "2": "2px",
+            "10": "10px",
+          },
+          boxShadow: {
+            none: "0 0 0 0 rgba(0,0,0,0)",
+          },
+        },
+      },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    @layer base {
+      body {
+        @apply font-display bg-white text-black;
+        cursor: crosshair;
+      }
+      * {
+        @apply rounded-none !important;
+      }
+    }
+    .grid-numbers {
+      font-size: clamp(5rem, 12vw, 10rem);
+    }
+    .logo-main,
+    .logo-secondary {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 800;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 700, 'GRAD' 0, 'opsz' 48;
+    }
+  </style>
+</head>
+<body class="selection:bg-primary selection:text-black">
+  <header class="border-b-2 border-black px-6 py-4 flex justify-between items-center sticky top-0 bg-white z-50">
+    <a class="flex flex-col" href="index.html">
+      <div class="text-3xl tracking-tighter flex items-center leading-none">
+        <span class="logo-main text-black">TICKET</span>
+        <span class="logo-secondary text-primary ml-1.5">BOLIVIA</span>
+      </div>
+      <span class="text-[8px] font-black tracking-[0.05em] mt-1 leading-none">TU ENTRADA, YA.</span>
+    </a>
+    <nav class="hidden md:flex gap-10 font-bold uppercase text-[10px] tracking-[0.2em]">
+      <a class="hover:bg-primary px-1 transition-colors" href="date-selection.html">Conciertos</a>
+      <a class="hover:bg-primary px-1 transition-colors" href="date-selection.html">Festivales</a>
+      <a class="hover:bg-primary px-1 transition-colors" href="profile.html">Mi Cuenta</a>
+      <a class="hover:bg-primary px-1 transition-colors" href="support.html">Ayuda</a>
+    </nav>
+    <button class="md:hidden" type="button" aria-label="menu">
+      <span class="material-icons text-3xl">menu</span>
+    </button>
+  </header>
+
+  <main class="container mx-auto px-6">
+    <div class="py-12 border-b-2 border-black">
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-8">
+        <div class="max-w-4xl">
+          <div class="inline-block border-2 border-black px-3 py-1 text-xs font-black uppercase tracking-widest mb-6">
+            WORLD TOUR 2024 / SUDAMÉRICA
+          </div>
+          <h2 class="text-7xl md:text-[10rem] font-black uppercase tracking-tighter leading-[0.8] mb-8">
+            BAD<br/>BUNNY
+          </h2>
+          <div class="flex flex-col md:flex-row gap-4 md:gap-12 text-sm font-black uppercase tracking-widest">
+            <p class="flex items-center gap-2">
+              <span class="material-symbols-outlined font-bold text-base">location_on</span>
+              SANTA CRUZ, BOLIVIA
+            </p>
+            <p class="flex items-center gap-2">
+              <span class="material-symbols-outlined font-bold text-base">stadium</span>
+              ESTADIO TAHUICHI AGUILERA
+            </p>
+          </div>
+        </div>
+        <div class="w-full md:w-[450px] aspect-square border-2 border-black bg-black">
+          <img alt="Bad Bunny" class="w-full h-full object-cover grayscale contrast-125 brightness-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIZorTTYP8jB_e2DKiF-Y9v-ZRZrHEiCtnO_C-LFHnNouRcStOQTa7lwRmC_K5ikUF2LEKhQgMzscpqiPfJQzj69MFJycvc7O6attsLmffFE0UNWqm59j1cKQbucIrpoTSIf-OUYmYYV7fgjzITIE9_Z1KS19Bu1cteY5Kt0FkThiXksuiqlMxtU3_-a9p3lJjPxNmb0KG4v0oHz0fi_7vWf7GXUpaiVA0foaLFpiSgwjS06aUyoMT94KAtJ4nfSx2WaGpfpYEqC4"/>
+        </div>
+      </div>
+    </div>
+
+    <section class="py-16 md:py-24 overflow-hidden">
+      <h1 class="text-[10vw] md:text-[12rem] font-black leading-none tracking-tighter uppercase whitespace-nowrap">
+        ELIGE TU <span class="text-primary">FECHA</span>
+      </h1>
+    </section>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 border-2 border-black mb-24">
+      <a class="border-b-2 md:border-b-0 md:border-r-2 border-black p-10 flex flex-col justify-between min-h-[550px] bg-white hover:bg-zinc-50 transition-colors cursor-pointer group" href="zone-selection.html">
+        <div class="flex justify-between items-start">
+          <span class="text-lg font-black uppercase tracking-widest border-2 border-black px-4 py-1">01</span>
+          <span class="text-xs font-black uppercase tracking-[0.3em]">VIERNES</span>
+        </div>
+        <div class="flex flex-col">
+          <div class="grid-numbers font-black tracking-tighter leading-[0.85]">15</div>
+          <div class="text-5xl font-black uppercase tracking-tighter mt-4">NOVIEMBRE</div>
+          <p class="text-sm font-black uppercase tracking-widest mt-6 opacity-60">APERTURA: 18:00 / INICIO: 21:00</p>
+        </div>
+        <div class="flex items-center justify-between pt-8">
+          <span class="text-xs font-black uppercase tracking-widest bg-black text-white px-4 py-1.5">DISPONIBLE</span>
+          <span class="material-symbols-outlined text-4xl font-black">arrow_right_alt</span>
+        </div>
+      </a>
+
+      <a class="border-b-2 md:border-b-0 md:border-r-2 border-black p-10 flex flex-col justify-between min-h-[550px] bg-primary cursor-pointer" href="zone-selection.html">
+        <div class="flex justify-between items-start">
+          <span class="text-lg font-black uppercase tracking-widest border-2 border-black px-4 py-1">02</span>
+          <span class="text-xs font-black uppercase tracking-[0.3em]">SÁBADO</span>
+        </div>
+        <div class="flex flex-col">
+          <div class="grid-numbers font-black tracking-tighter leading-[0.85]">16</div>
+          <div class="text-5xl font-black uppercase tracking-tighter mt-4">NOVIEMBRE</div>
+          <p class="text-sm font-black uppercase tracking-widest mt-6">APERTURA: 18:00 / INICIO: 21:00</p>
+        </div>
+        <div class="flex items-center justify-between pt-8">
+          <span class="text-xs font-black uppercase tracking-widest bg-black text-white px-4 py-1.5">ÚLTIMAS ENTRADAS</span>
+          <span class="material-symbols-outlined text-4xl font-black">check_circle</span>
+        </div>
+      </a>
+
+      <div class="p-10 flex flex-col justify-between min-h-[550px] bg-zinc-100 opacity-40 cursor-not-allowed">
+        <div class="flex justify-between items-start">
+          <span class="text-lg font-black uppercase tracking-widest border-2 border-zinc-400 px-4 py-1 text-zinc-400">03</span>
+          <span class="text-xs font-black uppercase tracking-[0.3em] text-zinc-400">DOMINGO</span>
+        </div>
+        <div class="flex flex-col">
+          <div class="grid-numbers font-black tracking-tighter leading-[0.85] text-zinc-300">17</div>
+          <div class="text-5xl font-black uppercase tracking-tighter mt-4 text-zinc-300">NOVIEMBRE</div>
+          <p class="text-sm font-black uppercase tracking-widest mt-6 text-zinc-300">APERTURA: 17:00 / INICIO: 20:00</p>
+        </div>
+        <div class="flex items-center justify-between pt-8">
+          <span class="text-xs font-black uppercase tracking-widest border-2 border-zinc-400 text-zinc-400 px-4 py-1.5">SOLD OUT</span>
+          <span class="material-symbols-outlined text-4xl font-black text-zinc-300">close</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-32">
+      <div class="grid md:grid-cols-2 gap-0 border-2 border-black">
+        <div class="p-12 border-b-2 md:border-b-0 md:border-r-2 border-black flex flex-col">
+          <h3 class="text-6xl md:text-8xl font-black uppercase leading-[0.85] mb-12">
+            INFO DEL<br/>RECINTO
+          </h3>
+          <div class="flex flex-col text-sm font-black uppercase tracking-widest">
+            <div class="py-6 border-b-2 border-black flex justify-between items-center">
+              <span>ESTADIO TAHUICHI AGUILERA</span>
+              <span class="material-symbols-outlined font-bold">info</span>
+            </div>
+            <div class="py-6 border-b-2 border-black flex justify-between items-center">
+              <span>CAPACIDAD: 35.000 PERSONAS</span>
+              <span class="material-symbols-outlined font-bold">groups</span>
+            </div>
+            <div class="py-6 border-b-2 border-black flex justify-between items-center">
+              <span>OBJETOS PROHIBIDOS</span>
+              <span class="material-symbols-outlined font-bold">dangerous</span>
+            </div>
+            <div class="py-6 flex justify-between items-center">
+              <span>ACCESO PEATONAL: PORTÓN SUR</span>
+              <span class="material-symbols-outlined font-bold">directions_walk</span>
+            </div>
+          </div>
+        </div>
+        <div class="relative min-h-[500px] bg-[#FDF8E1] p-12 flex items-center justify-center">
+          <div class="w-full h-full border-2 border-black p-4 bg-white flex items-center justify-center">
+            <img alt="Stadium Map" class="max-w-full max-h-full object-contain grayscale contrast-125" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUJWTtWS7obHzG28e-9fiFHaMsfVKGDaINH7thRCIl7A3BTLXl1IPLfvu1kQr2fsBasU4aEZEUB8HdLOn19j6qrgsM-bKMRdt9VSgUzhnZTYYbo65Q4NeXyL8UAjrfZWuwytCkmnpvjwlOM0rvR3zia4w6nOgBgZzPvJ2XRkzjzUfXOcCHm9m4_WNd1zF7pKGEVvgafyB8Shtww3LS9E3SxQnGIFVK40-RPgdImDwt9-EcIMLCaAshSKnzCswjxIdtGnEJGGpKl3Q"/>
+          </div>
+          <div class="absolute bottom-12 left-12 right-12">
+            <a class="w-full bg-primary text-black py-5 border-2 border-black font-black uppercase text-xl hover:bg-black hover:text-white transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none inline-flex justify-center" href="seat-map.html">
+              VER MAPA INTERACTIVO
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="sticky bottom-0 bg-white border-t-2 border-black px-6 py-6 z-50">
+    <div class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+      <div class="flex items-center gap-12 w-full md:w-auto">
+        <div class="flex flex-col">
+          <span class="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-400 mb-1">FECHA</span>
+          <span class="text-2xl font-black uppercase tracking-tighter">SÁBADO 16 NOV</span>
+        </div>
+        <div class="hidden md:block h-12 w-0.5 bg-zinc-200"></div>
+        <div class="flex flex-col">
+          <span class="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-400 mb-1">ESTADO</span>
+          <div class="bg-black text-primary px-2 py-0.5 font-black text-xl tracking-tighter">PASO 2 / 4</div>
+        </div>
+      </div>
+      <a class="w-full md:w-auto px-12 py-5 bg-black text-white hover:bg-primary hover:text-black transition-all font-black uppercase text-xl tracking-widest flex items-center justify-center gap-6" href="zone-selection.html">
+        CONTINUAR
+        <span class="material-symbols-outlined text-3xl font-bold">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+
+  <footer class="bg-white border-t border-zinc-200 py-12 px-6">
+    <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+      <a class="flex flex-col items-center md:items-start mb-8 md:mb-0" href="index.html">
+        <div class="text-3xl tracking-tighter flex items-center leading-none">
+          <span class="logo-main text-black">TICKET</span>
+          <span class="logo-secondary text-primary ml-1.5">BOLIVIA</span>
+        </div>
+        <span class="text-[8px] font-black tracking-[0.05em] mt-1 leading-none">TU ENTRADA, YA.</span>
+      </a>
+      <div class="flex flex-wrap justify-center gap-8 md:gap-12 text-sm font-black tracking-widest uppercase">
+        <a class="hover:text-primary transition-colors" href="#">PRIVACIDAD</a>
+        <a class="hover:text-primary transition-colors" href="#">TÉRMINOS</a>
+        <a class="hover:text-primary transition-colors" href="support.html">SOPORTE</a>
+        <span class="text-black">BOLIVIA 2026</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

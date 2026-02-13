@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Perfil de Usuario | Ticket Bolivia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#f59e0b",
+            "background-light": "#ffffff",
+            "background-dark": "#000000",
+          },
+          fontFamily: {
+            display: ["Inter", "sans-serif"],
+          },
+          borderRadius: {
+            DEFAULT: "0px",
+          },
+        },
+      },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    @layer base {
+      body {
+        @apply bg-background-light dark:bg-background-dark text-black dark:text-white font-display antialiased;
+      }
+    }
+    .brutalist-input {
+      @apply border-2 border-black dark:border-white bg-transparent p-4 focus:ring-0 focus:border-primary transition-colors uppercase font-bold text-lg w-full outline-none;
+    }
+    .sidebar-link-active {
+      @apply border-b-4 border-primary;
+    }
+  </style>
+</head>
+<body>
+  <header class="border-b border-black dark:border-zinc-800 py-6 px-8 flex justify-between items-center">
+    <a class="flex items-center text-4xl font-black uppercase tracking-tighter" href="index.html">
+      <span class="text-black dark:text-white">TICKET</span>
+      <span class="text-primary ml-1">BOLIVIA</span>
+    </a>
+    <div class="hidden md:flex gap-12 text-sm font-bold uppercase tracking-widest">
+      <a class="opacity-30 pb-2 cursor-pointer hover:opacity-100 transition-opacity" href="date-selection.html">Eventos</a>
+      <a class="opacity-30 pb-2 cursor-pointer hover:opacity-100 transition-opacity" href="confirmation.html">Tickets</a>
+      <div class="sidebar-link-active pb-2 cursor-pointer">Mi Perfil</div>
+    </div>
+  </header>
+
+  <main class="max-w-[1400px] mx-auto px-8 py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+      <aside class="lg:col-span-3 space-y-8">
+        <div class="border-4 border-black dark:border-white p-6 bg-primary text-black">
+          <div class="w-24 h-24 bg-black mb-4 relative overflow-hidden">
+            <img alt="Profile" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVe0ixNpfcN5CqSe5PdYg5qhZHOWTXKzJGQ4P3ww-Jgci3dL-JgorbyFueMB5hr0NLXrLeKjI-kFhFxwJHvuJUP-tdlovbpMJiATdXbCbfeB-cIt6J34ZIEF-YRceXdBayCEtiH2YuVakff1KTASJnoFaqFy_hKTwk6X9IIu8V63xtgYEDiKZKGfABnr5eMv1g5wIys77h2A5hfUz_wN41kRYkP_LTltheK6a9jqlgM3eon6Zx5ygecUsHxowuKsrDsYRovLYlaOo"/>
+          </div>
+          <h2 class="text-2xl font-black uppercase tracking-tighter leading-none">Juan Perez</h2>
+          <p class="text-[10px] font-bold uppercase opacity-80">Miembro desde 2024</p>
+        </div>
+
+        <nav class="flex flex-col gap-4 text-sm font-black uppercase">
+          <a class="border-b-2 border-black dark:border-white pb-2 flex justify-between items-center group" href="profile.html">
+            <span>Datos Personales</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+          <a class="opacity-40 hover:opacity-100 border-b-2 border-transparent hover:border-black dark:hover:border-white pb-2 flex justify-between items-center transition-all group" href="confirmation.html">
+            <span>Mis Tickets</span>
+            <span class="material-symbols-outlined opacity-0 group-hover:opacity-100">arrow_forward</span>
+          </a>
+          <a class="opacity-40 hover:opacity-100 border-b-2 border-transparent hover:border-black dark:hover:border-white pb-2 flex justify-between items-center transition-all group" href="confirmation.html">
+            <span>Historial de Compras</span>
+            <span class="material-symbols-outlined opacity-0 group-hover:opacity-100">arrow_forward</span>
+          </a>
+          <a class="text-red-600 border-b-2 border-transparent hover:border-red-600 pb-2 flex justify-between items-center transition-all" href="login.html">
+            <span>Cerrar Sesión</span>
+            <span class="material-symbols-outlined">logout</span>
+          </a>
+        </nav>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-16">
+        <section>
+          <h2 class="text-6xl font-black uppercase mb-12 tracking-tighter">Perfil de Usuario</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="flex flex-col">
+              <label class="text-xs font-bold uppercase mb-2 tracking-widest">Nombre Completo</label>
+              <input class="brutalist-input" placeholder="EJ. JUAN PEREZ" type="text" value="JUAN PEREZ"/>
+            </div>
+            <div class="flex flex-col">
+              <label class="text-xs font-bold uppercase mb-2 tracking-widest">CI (Documento)</label>
+              <input class="brutalist-input" placeholder="1234567 LP" type="text" value="8472931 SC"/>
+            </div>
+            <div class="flex flex-col">
+              <label class="text-xs font-bold uppercase mb-2 tracking-widest">Correo Electrónico</label>
+              <input class="brutalist-input" placeholder="JUAN@EMAIL.COM" type="email" value="JUAN.PEREZ@MAIL.BO"/>
+            </div>
+            <div class="flex flex-col">
+              <label class="text-xs font-bold uppercase mb-2 tracking-widest">Ciudad</label>
+              <select class="brutalist-input appearance-none">
+                <option>SANTA CRUZ</option>
+                <option>LA PAZ</option>
+                <option>COCHABAMBA</option>
+                <option>SUCRE</option>
+                <option>TARIJA</option>
+              </select>
+            </div>
+            <div class="flex flex-col md:col-span-2">
+              <label class="text-xs font-bold uppercase mb-2 tracking-widest">Celular</label>
+              <input class="brutalist-input" placeholder="+591 70000000" type="tel" value="+591 78012345"/>
+            </div>
+          </div>
+          <div class="mt-12">
+            <button class="w-full md:w-auto bg-primary text-black px-16 py-6 text-2xl font-black uppercase tracking-widest hover:bg-black hover:text-white transition-colors duration-300 border-4 border-black" type="button">
+              Guardar Cambios
+            </button>
+          </div>
+        </section>
+
+        <section class="pt-12 border-t-4 border-black dark:border-white">
+          <h3 class="text-4xl font-black uppercase mb-8 tracking-tighter italic">Seguridad</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="flex flex-col">
+              <label class="text-xs font-bold uppercase mb-2 tracking-widest">Contraseña Actual</label>
+              <input class="brutalist-input" placeholder="********" type="password"/>
+            </div>
+            <div class="flex flex-col">
+              <label class="text-xs font-bold uppercase mb-2 tracking-widest">Nueva Contraseña</label>
+              <input class="brutalist-input" placeholder="********" type="password"/>
+            </div>
+          </div>
+          <div class="mt-8">
+            <button class="border-2 border-black dark:border-white px-8 py-3 font-black uppercase text-sm hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all" type="button">
+              Actualizar Contraseña
+            </button>
+          </div>
+        </section>
+
+        <section class="p-8 border-2 border-red-600 bg-red-50 dark:bg-red-950/20 flex flex-col md:flex-row justify-between items-center gap-6">
+          <div>
+            <h4 class="font-black uppercase text-xl text-red-600">Zona de Peligro</h4>
+            <p class="text-xs font-bold uppercase opacity-70">Esta acción no se puede deshacer. Todos tus datos y tickets serán eliminados permanentemente.</p>
+          </div>
+          <a class="border-2 border-red-600 text-red-600 px-6 py-3 font-black uppercase text-xs hover:bg-red-600 hover:text-white transition-all" href="#">
+            Eliminar Cuenta
+          </a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mt-24 border-t border-black bg-white py-10 px-8">
+    <div class="max-w-[1400px] mx-auto flex flex-row justify-between items-center">
+      <a class="text-2xl font-black uppercase tracking-tighter flex items-center" href="index.html">
+        <span class="text-black">TICKET</span>
+        <span class="text-primary ml-1">BOLIVIA</span>
+      </a>
+      <div class="flex gap-10 text-[10px] font-black uppercase tracking-wider text-black">
+        <a class="hover:opacity-70 transition-opacity" href="#">Privacidad</a>
+        <a class="hover:opacity-70 transition-opacity" href="#">Términos</a>
+        <a class="hover:opacity-70 transition-opacity" href="support.html">Soporte</a>
+        <a class="hover:opacity-70 transition-opacity" href="index.html">Bolivia 2026</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

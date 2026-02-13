@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Ticket Confirmado - Ticket Bolivia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#FFB800",
+            "background-light": "#FFFFFF",
+            "background-dark": "#000000",
+          },
+          fontFamily: {
+            display: ["Inter", "sans-serif"],
+          },
+          borderRadius: {
+            DEFAULT: "0px",
+          },
+        },
+      },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    :root {
+      --primary-color: #FFB800;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .grainy {
+      position: relative;
+    }
+    .grainy::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://grainy-gradients.vercel.app/noise.svg');
+      opacity: 0.05;
+      pointer-events: none;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-black dark:text-white transition-colors duration-300 grainy min-h-screen flex flex-col">
+  <header class="p-6 border-b border-black dark:border-white/20 flex justify-between items-center bg-white dark:bg-black">
+    <a class="flex items-center text-3xl font-black tracking-tighter" href="index.html">
+      <span class="text-black dark:text-white">TICKET</span>
+      <span class="text-[var(--primary-color)] ml-1.5">BOLIVIA</span>
+    </a>
+    <div class="hidden md:block text-right">
+      <p class="text-xs font-bold uppercase tracking-widest">Confirmación de Compra</p>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-6 py-12 flex flex-col items-center text-center flex-grow">
+    <div class="mb-8">
+      <h2 class="text-6xl md:text-8xl font-black uppercase leading-tight tracking-tighter italic">
+        Ticket<br/>Confirmado
+      </h2>
+      <p class="mt-4 text-xl font-medium max-w-md mx-auto">
+        Tu pago fue procesado correctamente. Tu entrada ya está lista.
+      </p>
+    </div>
+
+    <div class="w-full max-w-sm bg-[var(--primary-color)] p-1 border-2 border-black dark:border-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] dark:shadow-[8px_8px_0px_0px_rgba(255,255,255,0.2)] mb-12">
+      <div class="bg-white text-black p-8">
+        <div class="flex justify-between items-start mb-8 text-left">
+          <div>
+            <p class="text-[10px] uppercase font-bold tracking-widest opacity-60">Asistente</p>
+            <p class="text-lg font-black uppercase leading-tight">Juan Pérez</p>
+          </div>
+          <div class="text-right">
+            <p class="text-[10px] uppercase font-bold tracking-widest opacity-60">Monto</p>
+            <p class="text-lg font-black uppercase leading-tight">455 BOB</p>
+          </div>
+        </div>
+
+        <div class="aspect-square bg-white border-4 border-black p-4 flex items-center justify-center mb-8 relative">
+          <img alt="QR Code Confirmation" class="w-full h-full grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYi7IQw998XY0ySCXMXhOHUiZjmvCNJyiWvov9MquwfVfsxa9TdxB241PT327XYxrsHhU2UPzs8Roi4chNuxyrMDawBQo8PE4xijDTB-_hmIb0YZZDZ4cB8OflcnXkyw0s1zSnY4Y9XNp1k0PU2qWG39QXeZay1RAeKy188P13Qn6dH-2goqtXnrtUDSuk-VXpQcKibXJycfYr2nvUyUBrhAxKpzcx5h2txu2dMTd2IBxIT950BROVgs7Xng7UvCWQMNeTf3G9pf0"/>
+          <div class="absolute inset-0 border-[16px] border-white pointer-events-none"></div>
+        </div>
+
+        <div class="text-left border-t-2 border-dashed border-black pt-6">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <p class="text-[10px] uppercase font-bold tracking-widest opacity-60">Evento</p>
+              <p class="text-xs font-black uppercase">Bad Bunny World Tour</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase font-bold tracking-widest opacity-60">ID Ticket</p>
+              <p class="text-xs font-black uppercase">#TB-29384</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full max-w-md space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <button class="flex items-center justify-center gap-2 bg-black dark:bg-white text-white dark:text-black py-4 font-black uppercase tracking-widest hover:bg-[var(--primary-color)] hover:text-black transition-all" type="button">
+          <span class="material-symbols-outlined text-xl">picture_as_pdf</span>
+          Descargar PDF
+        </button>
+        <button class="flex items-center justify-center gap-2 bg-black dark:bg-white text-white dark:text-black py-4 font-black uppercase tracking-widest hover:bg-[var(--primary-color)] hover:text-black transition-all" type="button">
+          <span class="material-symbols-outlined text-xl">wallet</span>
+          Apple Wallet
+        </button>
+      </div>
+
+      <a class="w-full flex items-center justify-center gap-2 border-2 border-black dark:border-white py-4 font-black uppercase tracking-widest hover:bg-green-500 hover:text-white dark:hover:text-black transition-all" href="https://wa.me/?text=Mi%20ticket%20de%20TicketBolivia%20%F0%9F%8E%AB">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.437 2.503 1.169 3.461L6.14 19.342l4.085-1.072c.552.33 1.171.538 1.806.538h.001c3.182 0 5.767-2.586 5.767-5.766s-2.585-5.87-5.768-5.87zM12.03 17.514h-.001a4.437 4.437 0 0 1-2.203-.585l-.158-.094-1.637.43.437-1.59-.104-.165a4.444 4.444 0 0 1-.681-2.34c0-2.457 1.999-4.456 4.457-4.456s4.456 1.999 4.456 4.456-1.999 4.457-4.456 4.457zm2.443-3.34c-.134-.067-.791-.39-.913-.451-.122-.061-.21-.091-.293.03-.082.122-.32.403-.393.488-.073.085-.146.097-.28.03-.134-.067-.565-.208-1.077-.665-.398-.354-.667-.791-.745-.924-.077-.133-.008-.205.059-.271.06-.06.134-.156.201-.234.067-.078.089-.133.134-.221.045-.089.022-.167-.011-.234-.033-.067-.293-.706-.401-.968-.105-.255-.21-.22-.293-.225-.075-.004-.162-.004-.249-.004-.087 0-.229.033-.349.163-.12.13-.458.448-.458 1.092 0 .644.469 1.267.534 1.354.065.087.922 1.408 2.233 1.973.312.134.555.214.745.274.313.1.598.086.823.052.25-.038.77-.315.878-.619.108-.304.108-.565.076-.619-.033-.054-.121-.087-.255-.154z"></path>
+        </svg>
+        Compartir por WhatsApp
+      </a>
+
+      <a class="w-full block bg-[var(--primary-color)] text-black py-4 font-black uppercase tracking-widest border-2 border-black hover:bg-black hover:text-white transition-colors" href="index.html">
+        Volver al inicio
+      </a>
+    </div>
+  </main>
+
+  <section class="border-t border-black dark:border-white/20">
+    <div class="grid grid-cols-1 md:grid-cols-3">
+      <div class="p-12 border-b md:border-b-0 md:border-r border-black dark:border-white/20 hover:bg-[var(--primary-color)] transition-colors group">
+        <h3 class="text-4xl font-black mb-4 group-hover:text-black">01.</h3>
+        <p class="text-2xl font-bold tracking-tight group-hover:text-black">Revisa tu entrada digital o descárgala.</p>
+      </div>
+      <div class="p-12 border-b md:border-b-0 md:border-r border-black dark:border-white/20 hover:bg-[var(--primary-color)] transition-colors group">
+        <h3 class="text-4xl font-black mb-4 group-hover:text-black">02.</h3>
+        <p class="text-2xl font-bold tracking-tight group-hover:text-black">Preséntala en el ingreso del evento.</p>
+      </div>
+      <div class="p-12 hover:bg-[var(--primary-color)] transition-colors group">
+        <h3 class="text-4xl font-black mb-4 group-hover:text-black">03.</h3>
+        <p class="text-2xl font-bold tracking-tight group-hover:text-black">Disfruta el show y comparte la experiencia.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-white text-black py-10 px-6 md:px-12 border-t border-black/10">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+      <a class="flex items-center text-2xl font-black tracking-tighter" href="index.html">
+        <span>TICKET</span>
+        <span class="text-[var(--primary-color)] ml-1.5">BOLIVIA</span>
+      </a>
+      <div class="flex flex-wrap justify-center md:justify-end items-center gap-6 md:gap-10 text-[11px] font-black uppercase tracking-widest">
+        <a class="hover:text-[var(--primary-color)] transition-colors" href="#">Privacidad</a>
+        <a class="hover:text-[var(--primary-color)] transition-colors" href="#">Términos</a>
+        <a class="hover:text-[var(--primary-color)] transition-colors" href="support.html">Soporte</a>
+        <a class="hover:text-[var(--primary-color)] transition-colors" href="profile.html">Mi Perfil</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="fixed bottom-32 right-6 w-12 h-12 bg-black dark:bg-white text-white dark:text-black flex items-center justify-center border-2 border-[var(--primary-color)] shadow-lg hover:scale-110 transition-transform z-50" type="button" onclick="document.documentElement.classList.toggle('dark')">
+    <span class="material-symbols-outlined">dark_mode</span>
+  </button>
+</body>
+</html>
